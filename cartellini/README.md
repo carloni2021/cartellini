@@ -1,0 +1,41 @@
+# Cartellini
+
+Detti prodotto, provenienza e prezzo e stampi il cartellino in formato A6, oppure 4 cartellini su un foglio A4 da tagliare.
+
+## Pubblicazione
+
+Il sito è fatto solo di file statici, senza build.
+
+- **Vercel:** importa la cartella o il repository, con framework "Other". In alternativa usa `vercel` da terminale dentro questa cartella.
+- **HTTPS è obbligatorio:** senza HTTPS Chrome blocca il microfono. Vercel lo fornisce già.
+
+## Uso su Android
+
+1. Apri il sito con **Chrome**, poi scegli menu ⋮ → **Installa app** (oppure "Aggiungi a schermata Home").
+2. Al primo utilizzo del microfono, consenti il permesso.
+3. Detta una frase così: «Arance **provenienza** Sicilia **prezzo** uno e ottanta al chilo».
+   - Le parole chiave sono `provenienza` (oppure `origine`) e `prezzo`. Se non dici "prezzo", il prezzo inizia dal primo numero detto.
+   - Formati di prezzo riconosciuti: "1,80", "uno e ottanta", "2 euro e 50", "4 virgola 5", "80 centesimi".
+   - Unità riconosciute: "al chilo", "cadauno"/"al pezzo", "al mazzo", "alla confezione" o "alla vaschetta".
+4. Correggi i campi a mano o con i microfoni piccoli, poi premi **Stampa**.
+
+## Impostazioni di stampa (finestra di Android)
+
+- **Formato carta:** A6 oppure A4, a seconda della modalità scelta in alto.
+- **Margini:** nessuno. **Scala:** 100% (non "adatta alla pagina").
+- Android ricorda le ultime impostazioni usate, quindi dalla seconda volta basta premere Stampa.
+
+## Struttura dei file
+
+| File | Contenuto |
+|---|---|
+| `index.html` | Struttura della pagina |
+| `style.css` | Grafica dell'app e del cartellino (misure in mm, regole `@media print`) |
+| `parse.js` | Riconosce prodotto, provenienza e prezzo nella frase dettata |
+| `app.js` | Dettatura (Web Speech API), anteprima, coda A4, stampa |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Installazione come app (PWA) |
+
+## Note
+
+- La dettatura usa i server di Google, quindi serve internet. Se la rete manca, l'app si apre lo stesso e puoi scrivere a mano.
+- Dopo aver modificato un file, cambia `CACHE` in `sw.js` (per esempio `cartellini-v2`), così i telefoni scaricano la versione nuova.

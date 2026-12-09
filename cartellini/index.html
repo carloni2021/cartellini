@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cartellini</title>
+  <meta name="theme-color" content="#1f5130">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Cartellini</h1>
+      <div class="mode" role="radiogroup" aria-label="Formato di stampa">
+        <button type="button" data-mode="a6" role="radio">A6</button>
+        <button type="button" data-mode="a4" role="radio">4 su A4</button>
+      </div>
+    </header>
+
+    <section class="voice">
+      <button type="button" id="mic" class="mic" aria-label="Detta il cartellino">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+      </button>
+      <p id="status" class="status">Tocca e detta il cartellino</p>
+      <p id="transcript" class="transcript" aria-live="polite"></p>
+      <p class="hint">Es. «Arance <b>provenienza</b> Sicilia <b>prezzo</b> uno e ottanta al chilo»</p>
+    </section>
+
+    <section class="fields">
+      <label class="field">
+        <span>Prodotto</span>
+        <div class="row">
+          <input id="f-prodotto" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
+          <button type="button" class="mini-mic" data-field="prodotto" aria-label="Detta il prodotto"></button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Provenienza</span>
+        <div class="row">
+          <input id="f-provenienza" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
+          <button type="button" class="mini-mic" data-field="provenienza" aria-label="Detta la provenienza"></button>
+        </div>
+      </label>
+      <div class="field">
+        <label for="f-prezzo">Prezzo (€)</label>
+        <div class="row">
+          <input id="f-prezzo" inputmode="decimal" autocomplete="off" placeholder="0,00" enterkeyhint="done">
+          <select id="f-unita" aria-label="Unità">
+            <option value="kg">al kg</option>
+            <option value="pz">al pezzo</option>
+            <option value="conf">a conf.</option>
+            <option value="mazzo">al mazzo</option>
+            <option value="">—</option>
+          </select>
+          <button type="button" class="mini-mic" data-field="prezzo" aria-label="Detta il prezzo"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div id="preview-box" class="preview-box"><div id="preview-scale" class="preview-scale"></div></div>
+    </section>
+
+    <section id="queue" class="queue" hidden>
+      <div class="queue-head">
+        <span id="queue-count">Foglio: 0/4</span>
+        <button type="button" id="queue-clear" class="link">Svuota</button>
+      </div>
+      <ol id="queue-list"></ol>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="btn-new" class="secondary">Nuovo</button>
+      <button type="button" id="btn-add" class="secondary" hidden>Aggiungi al foglio</button>
+      <button type="button" id="btn-print" class="primary">Stampa</button>
+    </footer>
+
+    <p class="print-tip">Nella finestra di stampa scegli il formato <b id="tip-size">A6</b>, margini <b>nessuno</b> e scala <b>100%</b>.</p>
+  </main>
+
+  <!-- Contenuto stampato: fuori schermo a video, unico elemento visibile in stampa -->
+  <div id="print-root" aria-hidden="true"></div>
+  <style id="page-size">@page { size: 105mm 148mm; margin: 0; }</style>
+
+  <script src="parse.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
