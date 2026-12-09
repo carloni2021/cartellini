@@ -26,7 +26,7 @@
       </button>
       <p id="status" class="status">Tocca e detta il cartellino</p>
       <p id="transcript" class="transcript" aria-live="polite"></p>
-      <p class="hint">Es. «Arance <b>provenienza</b> Sicilia <b>prezzo</b> uno e ottanta al chilo»</p>
+      <p class="hint">Es. «Mele <b>categoria</b> Envy <b>provenienza</b> Trentino <b>prezzo</b> tre e cinquanta al chilo»</p>
     </section>
 
     <section class="fields">
@@ -35,6 +35,13 @@
         <div class="row">
           <input id="f-prodotto" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
           <button type="button" class="mini-mic" data-field="prodotto" aria-label="Detta il prodotto"></button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Categoria <em>(facoltativa)</em></span>
+        <div class="row">
+          <input id="f-categoria" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="es. Envy">
+          <button type="button" class="mini-mic" data-field="categoria" aria-label="Detta la categoria"></button>
         </div>
       </label>
       <label class="field">

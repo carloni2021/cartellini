@@ -55,6 +55,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Campi */
 .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
 .field { display: block; min-width: 0; }
+.field > span em { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .field > span, .field > label { display: block; font-size: .8rem; font-weight: 600; color: var(--grigio); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .03em; }
 .row { display: flex; gap: 6px; }
 .row input, .row select {
@@ -108,18 +109,25 @@ button, input, select { font: inherit; color: inherit; }
   font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
   overflow: hidden;
 }
-.c-prodotto {
-  height: 40mm; display: flex; align-items: center;
+.c-prodotto { height: 40mm; display: flex; flex-direction: column; overflow: hidden; }
+.c-prodotto .nome {
+  flex: 1; min-height: 0; display: flex; align-items: center;
   font-weight: 900; line-height: 1.02; text-transform: uppercase;
   overflow: hidden; overflow-wrap: normal; word-break: normal; hyphens: none;
 }
-.c-prodotto span { width: 100%; }
+.c-prodotto .nome span { width: 100%; }
+.c-prodotto .categoria { flex: 0 0 auto; display: flex; flex-direction: column; padding: 1mm 0 2.5mm; }
+.c-prodotto .categoria .lbl, .c-origine .lbl { font-family: Arial, sans-serif; font-size: 4.2mm; font-weight: 700; letter-spacing: .4mm; text-transform: uppercase; }
+.c-prodotto .categoria .val { font-weight: 900; line-height: 1.12; white-space: nowrap; overflow: hidden; }
+/* con la categoria il blocco prodotto si allarga e la provenienza si stringe un po' */
+.card.con-categoria .c-prodotto { height: 60mm; }
+.card.con-categoria .c-prodotto .nome { flex: 0 0 31mm; }
+.card.con-categoria .c-origine { height: 25mm; }
 .c-origine {
   height: 30mm; border-top: .6mm solid #000; border-bottom: .6mm solid #000;
   display: flex; flex-direction: column; justify-content: center;
   overflow: hidden;
 }
-.c-origine .lbl { font-family: Arial, sans-serif; font-size: 4.2mm; font-weight: 700; letter-spacing: .4mm; text-transform: uppercase; }
 .c-origine .val { font-weight: 900; margin-top: .5mm; line-height: 1.05; white-space: nowrap; overflow: hidden; }
 .c-prezzo {
   flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;

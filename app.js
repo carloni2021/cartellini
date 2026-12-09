@@ -17,6 +17,7 @@
 
   var campi = {
     prodotto: $('f-prodotto'),
+    categoria: $('f-categoria'),
     provenienza: $('f-provenienza'),
     prezzo: $('f-prezzo'),
     unita: $('f-unita')
@@ -26,6 +27,7 @@
   function datiCorrenti() {
     return {
       prodotto: campi.prodotto.value.trim(),
+      categoria: campi.categoria.value.trim(),
       provenienza: campi.provenienza.value.trim(),
       prezzo: campi.prezzo.value.trim(),
       unita: campi.unita.value
@@ -39,9 +41,10 @@
 
   function creaCard(d) {
     var el = document.createElement('div');
-    el.className = 'card';
+    el.className = 'card' + (d.categoria ? ' con-categoria' : '');
     el.innerHTML =
-      '<div class="c-prodotto"><span class="' + (d.prodotto ? '' : 'vuoto') + '">' + esc(d.prodotto || 'Prodotto') + '</span></div>' +
+      '<div class="c-prodotto"><div class="nome"><span class="' + (d.prodotto ? '' : 'vuoto') + '">' + esc(d.prodotto || 'Prodotto') + '</span></div>' +
+      (d.categoria ? '<div class="categoria"><span class="lbl">Categoria</span><span class="val">' + esc(d.categoria) + '</span></div>' : '') + '</div>' +
       '<div class="c-origine"><span class="lbl">Provenienza</span><span class="val ' + (d.provenienza ? '' : 'vuoto') + '">' + esc(d.provenienza || '—') + '</span></div>' +
       '<div class="c-prezzo"><div class="amount ' + (d.prezzo ? '' : 'vuoto') + '"><span class="eur">€</span><span class="num">' + esc(d.prezzo || '0,00') + '</span></div>' +
       (UNITA_TESTO[d.unita] ? '<div class="unit">' + UNITA_TESTO[d.unita] + '</div>' : '') + '</div>';
@@ -61,8 +64,11 @@
 
   function adattaCard(card) {
     var mm = 3.78; // px per mm (CSS)
-    var prod = card.querySelector('.c-prodotto');
-    adatta(prod, prod, 22 * mm, 7 * mm);
+    var nome = card.querySelector('.c-prodotto .nome');
+    adatta(nome, nome, 22 * mm, 7 * mm);
+    // la categoria al massimo grande quanto il nome del prodotto; su una riga, conta solo la larghezza
+    var cat = card.querySelector('.c-prodotto .categoria .val');
+    if (cat) adatta(cat, cat, Math.min(parseFloat(nome.style.fontSize), 18 * mm), 6 * mm, true);
     var val = card.querySelector('.c-origine .val');
     adatta(val, val, 14 * mm, 6 * mm, true); // una riga: conta solo la larghezza
     var amount = card.querySelector('.c-prezzo .amount');
@@ -112,7 +118,7 @@
     lista.innerHTML = '';
     coda.forEach(function (d, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<span>' + esc(d.prodotto) + ' — € ' + esc(d.prezzo) + '</span>';
+      li.innerHTML = '<span>' + esc(d.prodotto) + (d.categoria ? ' ' + esc(d.categoria) : '') + ' — € ' + esc(d.prezzo) + '</span>';
       var x = document.createElement('button');
       x.type = 'button';
       x.textContent = '×';
@@ -194,6 +200,7 @@
 
   function pulisciCampi() {
     campi.prodotto.value = '';
+    campi.categoria.value = '';
     campi.provenienza.value = '';
     campi.prezzo.value = '';
     document.querySelectorAll('.field').forEach(function (f) { f.classList.remove('missing'); });
@@ -272,6 +279,7 @@
         if (r[k]) campi[k].value = r[k];
         campi[k].closest('.field').classList.toggle('missing', !r[k]);
       });
+      campi.categoria.value = r.categoria || '';
       if (r.unita) campi.unita.value = r.unita;
       aggiornaAnteprima();
       if (r.mancanti.length) stato('Non ho capito: ' + r.mancanti.join(', ') + '. Usa i microfoni piccoli', true);
@@ -291,7 +299,7 @@
         } else {
           campi[campo].value = C.maiuscola(testo.replace(/[.,;:]+$/, ''));
         }
-        campi[campo].closest('.field').classList.toggle('missing', !campi[campo].value);
+        if (campo !== 'categoria') campi[campo].closest('.field').classList.toggle('missing', !campi[campo].value);
         aggiornaAnteprima();
         stato('Fatto');
       });
@@ -299,7 +307,7 @@
   });
 
   // ---------- Inserimento a mano ----------
-  ['prodotto', 'provenienza', 'prezzo'].forEach(function (k) {
+  ['prodotto', 'categoria', 'provenienza', 'prezzo'].forEach(function (k) {
     campi[k].addEventListener('input', function () {
       campi[k].closest('.field').classList.remove('missing');
       aggiornaAnteprima();

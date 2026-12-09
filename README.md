@@ -13,8 +13,8 @@ Il sito è fatto solo di file statici, senza build.
 
 1. Apri il sito con **Chrome**, poi scegli menu ⋮ → **Installa app** (oppure "Aggiungi a schermata Home").
 2. Al primo utilizzo del microfono, consenti il permesso.
-3. Detta una frase così: «Arance **provenienza** Sicilia **prezzo** uno e ottanta al chilo».
-   - Le parole chiave sono `provenienza` (oppure `origine`) e `prezzo`. Se non dici "prezzo", il prezzo inizia dal primo numero detto.
+3. Detta una frase così: «Mele **categoria** Envy **provenienza** Trentino **prezzo** tre e cinquanta al chilo».
+   - Le parole chiave sono `categoria` (oppure `varietà`, facoltativa), `provenienza` (oppure `origine`) e `prezzo`. Se non dici "prezzo", il prezzo inizia dal primo numero detto.
    - Formati di prezzo riconosciuti: "1,80", "uno e ottanta", "2 euro e 50", "4 virgola 5", "80 centesimi".
    - Unità riconosciute: "al chilo", "cadauno"/"al pezzo", "al mazzo", "alla confezione" o "alla vaschetta".
 4. Correggi i campi a mano o con i microfoni piccoli, poi premi **Stampa**.

@@ -116,6 +116,7 @@
   }
 
   var RE_PRODOTTO = /\bprodotto\b/i;
+  var RE_CATEGORIA = /\b(?:categoria|variet[aà])(?=\s|$)/i;
   var RE_PROVENIENZA = /\b(?:provenienza|origine|provenienti\s+da|proveniente\s+da)\b/i;
   // niente "costa": confonderebbe "Costa Rica" / "Costa d'Avorio"
   var RE_PREZZO = /\b(?:prezzo|costo|costano)\b/i;
@@ -127,7 +128,7 @@
    */
   function parseFrase(testo) {
     var frase = String(testo || '').replace(/\s+/g, ' ').trim();
-    var out = { prodotto: '', provenienza: '', prezzo: '', unita: null, mancanti: [] };
+    var out = { prodotto: '', categoria: '', provenienza: '', prezzo: '', unita: null, mancanti: [] };
     if (!frase) { out.mancanti = ['prodotto', 'provenienza', 'prezzo']; return out; }
 
     var marcatori = [];
@@ -136,16 +137,17 @@
       if (m) marcatori.push({ campo: campo, inizio: m.index, fine: m.index + m[0].length });
     }
     segna('prodotto', RE_PRODOTTO);
+    segna('categoria', RE_CATEGORIA);
     segna('provenienza', RE_PROVENIENZA);
     segna('prezzo', RE_PREZZO);
 
-    // Nessuna parola "prezzo": cerco il primo numero dopo la provenienza (o dopo l'inizio)
+    // Nessuna parola "prezzo": cerco il primo numero dopo l'ultima parola chiave (o dall'inizio)
     if (!marcatori.some(function (k) { return k.campo === 'prezzo'; })) {
-      var prov = marcatori.filter(function (k) { return k.campo === 'provenienza'; })[0];
-      var da = prov ? prov.fine : 0;
+      var ultimo = marcatori.reduce(function (a, k) { return !a || k.fine > a.fine ? k : a; }, null);
+      var da = ultimo ? ultimo.fine : 0;
       var coda = frase.slice(da);
-      // salta la prima parola dopo "provenienza" (il paese non è mai un numero)
-      var primaParola = prov ? (coda.match(/^\s*\S+/) || [''])[0].length : 0;
+      // salta la prima parola dopo la parola chiave (paese o categoria non sono mai un numero)
+      var primaParola = ultimo ? (coda.match(/^\s*\S+/) || [''])[0].length : 0;
       var m = PAROLE_NUMERO.exec(coda.slice(primaParola));
       if (m) {
         var pos = da + primaParola + m.index;
@@ -162,7 +164,7 @@
     for (var i = 0; i < marcatori.length; i++) {
       var fine = i + 1 < marcatori.length ? marcatori[i + 1].inizio : frase.length;
       var pezzo = pulisci(frase.slice(marcatori[i].fine, fine));
-      if (marcatori[i].campo === 'provenienza') {
+      if (marcatori[i].campo === 'provenienza' || marcatori[i].campo === 'categoria') {
         pezzo = pezzo.replace(/^(?:e|da|dal|dallo|dalla|dalle|dai|dagli|di|del|dello|della|delle|dei|degli)\s+/i, '');
       }
       out[marcatori[i].campo] = pezzo;
@@ -170,6 +172,7 @@
 
     out.prodotto = maiuscola(out.prodotto);
     out.provenienza = maiuscola(out.provenienza);
+    out.categoria = maiuscola(out.categoria);
 
     if (out.prezzo) {
       var p = parsePrezzo(out.prezzo);
