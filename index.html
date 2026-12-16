@@ -29,14 +29,6 @@
       <p class="hint">Es. «Mele <b>categoria</b> Envy <b>provenienza</b> Trentino <b>prezzo</b> tre e cinquanta al chilo»</p>
     </section>
 
-    <section id="recenti" class="recenti" hidden>
-      <div class="recenti-head">
-        <h2>Recenti</h2>
-        <span class="recenti-hint">Scorri e tocca per riusarlo</span>
-      </div>
-      <div id="recenti-lista" class="recenti-strip"></div>
-    </section>
-
     <section class="fields">
       <label class="field">
         <span>Prodotto</span>
@@ -76,7 +68,13 @@
     </section>
 
     <section class="preview">
-      <div id="preview-box" class="preview-box"><div id="preview-scale" class="preview-scale"></div></div>
+      <!-- Carosello: il cartellino attuale e, a destra, gli ultimi stampati (scorri col dito) -->
+      <div id="carosello" class="carosello">
+        <div class="slide attuale">
+          <div id="preview-box" class="preview-box"><div id="preview-scale" class="preview-scale"></div></div>
+        </div>
+      </div>
+      <p id="carosello-hint" class="carosello-hint" hidden>Scorri a sinistra per gli ultimi cartellini · tocca per riusarlo</p>
     </section>
 
     <section id="queue" class="queue" hidden>

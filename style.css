@@ -52,27 +52,6 @@ button, input, select { font: inherit; color: inherit; }
 .transcript { min-height: 1.3em; margin: 0; color: var(--grigio); font-style: italic; }
 .hint { margin: 6px 0 0; font-size: .85rem; color: var(--grigio); }
 
-/* Recenti: striscia orizzontale da scorrere */
-.recenti { margin-top: 12px; }
-.recenti-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; }
-.recenti h2 { font-size: 1rem; margin: 0; }
-.recenti-hint { font-size: .8rem; color: var(--grigio); }
-.recenti-strip {
-  display: flex; gap: 8px; margin: 6px -16px 0; padding: 2px 16px 8px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none;
-}
-.recenti-strip::-webkit-scrollbar { display: none; }
-.recente {
-  position: relative; flex: 0 0 148px; scroll-snap-align: start;
-  background: #fff; border: 1px solid var(--bordo); border-radius: 12px;
-}
-.recente .usa { display: block; width: 100%; border: 0; background: none; padding: 10px 26px 10px 12px; text-align: left; }
-.recente b, .recente small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.recente small { color: var(--grigio); font-size: .8rem; }
-.recente .prezzo { display: block; margin-top: 4px; font-weight: 700; white-space: nowrap; }
-.recente .prezzo small { display: inline; font-weight: 600; }
-.recente .togli { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border: 0; background: none; color: var(--grigio); font-size: 1.1rem; line-height: 1; }
 .field.evidenzia input { border-color: var(--verde); background: var(--verde-chiaro); }
 
 /* Campi */
@@ -98,6 +77,26 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Anteprima */
 .preview { margin-top: 16px; }
+/* carosello stile "app aperte": l'attuale al centro, i precedenti a destra, più piccoli */
+.carosello {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 -16px; padding: 10px var(--lato, 16px) 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.carosello::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 auto; scroll-snap-align: center; position: relative; }
+.slide.recente .mini { position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .14); background: #fff; }
+.slide.recente .mini .card { box-shadow: none; }
+.slide.recente .mini .scala { transform-origin: top left; position: absolute; top: 0; left: 0; }
+.slide.recente .usa { position: absolute; inset: 0; border: 0; background: transparent; z-index: 1; }
+.slide.recente .togli {
+  position: absolute; top: -10px; right: -10px; z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--bordo);
+  background: #fff; color: var(--testo); font-size: 1.1rem; line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.carosello-hint { text-align: center; font-size: .8rem; color: var(--grigio); margin: 0; }
 .preview-box { position: relative; overflow: hidden; margin: 0 auto; }
 .preview-scale { transform-origin: top left; position: absolute; top: 0; left: 0; }
 .preview-scale .card { box-shadow: 0 2px 12px rgba(0, 0, 0, .12); background: #fff; }

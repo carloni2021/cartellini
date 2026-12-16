@@ -17,7 +17,7 @@ Il sito è fatto solo di file statici, senza build.
    - Le parole chiave sono `categoria` (oppure `varietà`, facoltativa), `provenienza` (oppure `origine`) e `prezzo`. Se non dici "prezzo", il prezzo inizia dal primo numero detto.
    - Formati di prezzo riconosciuti: "1,80", "uno e ottanta", "2 euro e 50", "4 virgola 5", "80 centesimi".
    - Unità riconosciute: "al chilo", "cadauno"/"al pezzo", "al mazzo", "alla confezione" o "alla vaschetta".
-4. **Recenti:** ogni cartellino stampato finisce nella striscia «Recenti»: scorri a destra e a sinistra per vederli tutti, toccane uno per ricaricarlo: di solito basta cambiare il prezzo e ristampare. Con la × lo togli dall'elenco. Mentre scrivi, prodotto, categoria e provenienza ti suggeriscono i valori già usati (e le regioni/paesi più comuni).
+4. **Recenti:** gli ultimi 10 cartellini stampati compaiono a destra dell'anteprima, come le app aperte del telefono: scorri a sinistra per vederli, toccane uno per ricaricarlo: di solito basta cambiare il prezzo e ristampare. Con la × lo togli dall'elenco. Mentre scrivi, prodotto, categoria e provenienza ti suggeriscono i valori già usati (e le regioni/paesi più comuni).
 5. Correggi i campi a mano o con i microfoni piccoli, poi premi **Stampa**.
 
 ## Impostazioni di stampa (finestra di Android)

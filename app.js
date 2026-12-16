@@ -83,13 +83,21 @@
   var previewBox = $('preview-box');
   var previewScale = $('preview-scale');
 
+  // larghezza del cartellino attuale: lascia spazio a destra per far spuntare il precedente
+  function larghezzaAttuale() {
+    var w = $('carosello').clientWidth;
+    var l = Math.min(Math.round(w * 0.74), 300);
+    $('carosello').style.setProperty('--lato', Math.max(16, Math.round((w - l) / 2)) + 'px');
+    return l;
+  }
+
   function aggiornaAnteprima() {
     var d = datiCorrenti();
     previewScale.innerHTML = '';
     var card = creaCard(d);
     previewScale.appendChild(card);
     adattaCard(card);
-    var larghezza = Math.min(previewBox.parentElement.clientWidth, 320);
+    var larghezza = larghezzaAttuale();
     var s = larghezza / card.offsetWidth;
     previewScale.style.transform = 'scale(' + s + ')';
     previewBox.style.width = larghezza + 'px';
@@ -148,7 +156,7 @@
   }
 
   // ---------- Recenti: cartellini già stampati ----------
-  var MAX_RECENTI = 60;
+  var MAX_RECENTI = 10;
   var recenti = store.get('recenti', []);
 
   function chiave(d) {
@@ -173,39 +181,52 @@
     aggiornaSuggerimenti();
   }
 
+  // i precedenti come cartellini veri, più piccoli, a destra dell'attuale
   function renderRecenti() {
-    var lista = $('recenti-lista');
-    $('recenti').hidden = recenti.length === 0;
-    lista.innerHTML = '';
+    var car = $('carosello');
+    car.querySelectorAll('.slide.recente').forEach(function (n) { n.remove(); });
+    $('carosello-hint').hidden = recenti.length === 0;
+    var w = Math.round(larghezzaAttuale() * 0.8);
     recenti.forEach(function (r) {
-      var el = document.createElement('div');
-      el.className = 'recente';
+      var slide = document.createElement('div');
+      slide.className = 'slide recente';
+      var mini = document.createElement('div');
+      mini.className = 'mini';
+      var scala = document.createElement('div');
+      scala.className = 'scala';
+      mini.appendChild(scala);
+      slide.appendChild(mini);
+      car.appendChild(slide);
+
+      var card = creaCard(r);
+      scala.appendChild(card);
+      adattaCard(card);
+      var s = w / card.offsetWidth;
+      scala.style.transform = 'scale(' + s + ')';
+      mini.style.width = w + 'px';
+      mini.style.height = Math.round(card.offsetHeight * s) + 'px';
+
       var usa = document.createElement('button');
       usa.type = 'button';
       usa.className = 'usa';
-      usa.innerHTML =
-        '<b>' + esc(r.prodotto) + '</b>' +
-        '<small>' + esc(r.categoria || r.provenienza || '—') + '</small>' +
-        (r.categoria ? '<small>' + esc(r.provenienza || '—') + '</small>' : '') +
-        '<span class="prezzo">€ ' + esc(r.prezzo) + (UNITA_TESTO[r.unita] ? ' <small>' + UNITA_TESTO[r.unita] + '</small>' : '') + '</span>';
+      usa.setAttribute('aria-label', 'Riusa ' + r.prodotto);
       usa.onclick = function () { usaRecente(r); };
       var togli = document.createElement('button');
       togli.type = 'button';
       togli.className = 'togli';
       togli.textContent = '×';
       togli.setAttribute('aria-label', 'Togli ' + r.prodotto + ' dai recenti');
-      togli.onclick = function () {
+      togli.onclick = function (e) {
+        e.stopPropagation();
         var k = chiave(r);
         recenti = recenti.filter(function (x) { return chiave(x) !== k; });
         store.set('recenti', recenti);
         renderRecenti();
         aggiornaSuggerimenti();
       };
-      el.appendChild(usa);
-      el.appendChild(togli);
-      lista.appendChild(el);
+      slide.appendChild(usa);
+      slide.appendChild(togli);
     });
-    lista.scrollLeft = 0;
   }
 
   // riempie i campi con un cartellino recente: di solito resta da cambiare solo il prezzo
@@ -221,7 +242,8 @@
     setTimeout(function () { fPrezzo.classList.remove('evidenzia'); }, 2500);
     aggiornaAnteprima();
     stato('Controlla il prezzo e premi ' + (mode === 'a4' ? 'Aggiungi al foglio' : 'Stampa'));
-    fPrezzo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // torna sul cartellino attuale, che ora è quello scelto
+    $('carosello').scrollTo({ left: 0, behavior: 'smooth' });
   }
 
 
@@ -455,7 +477,29 @@
   document.querySelectorAll('.mode button').forEach(function (b) {
     b.onclick = function () { impostaModo(b.dataset.mode); };
   });
-  window.addEventListener('resize', aggiornaAnteprima);
+  window.addEventListener('resize', function () { aggiornaAnteprima(); renderRecenti(); });
+
+  // sul PC: trascina il carosello col mouse (sul telefono basta il dito)
+  (function () {
+    var car = $('carosello'), giu = false, x0 = 0, s0 = 0, mosso = false;
+    car.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      giu = true; mosso = false; x0 = e.clientX; s0 = car.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!giu) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) { mosso = true; car.style.scrollSnapType = 'none'; }
+      if (mosso) car.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!giu) return;
+      giu = false;
+      car.style.scrollSnapType = '';
+    });
+    // dopo un trascinamento non vale come tocco sul cartellino
+    car.addEventListener('click', function (e) { if (mosso) { e.stopPropagation(); e.preventDefault(); mosso = false; } }, true);
+  })();
 
   if (!SR) stato('Dettatura non supportata qui: apri la pagina con Chrome', true);
 
