@@ -508,6 +508,28 @@
   renderRecenti();
   aggiornaSuggerimenti();
 
+  // ---------- Pulsante "Installa": solo nel browser, mai nell'app installata ----------
+  (function () {
+    var btn = $('btn-installa'), richiesta = null;
+    function installata() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+    // Chrome avvisa la pagina quando l'app si può installare (non succede se è già installata)
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      richiesta = e;
+      btn.hidden = installata();
+    });
+    btn.onclick = async function () {
+      if (!richiesta) return;
+      richiesta.prompt();
+      try { await richiesta.userChoice; } catch (err) { /* finestra chiusa */ }
+      richiesta = null;
+      btn.hidden = true;
+    };
+    window.addEventListener('appinstalled', function () { richiesta = null; btn.hidden = true; });
+  })();
+
   // ---------- App installabile (PWA) ----------
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

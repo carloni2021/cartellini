@@ -11,7 +11,7 @@ Il sito è fatto solo di file statici, senza build.
 
 ## Uso su Android
 
-1. Apri il sito con **Chrome**, poi scegli menu ⋮ → **Installa app** (oppure "Aggiungi a schermata Home").
+1. Apri il sito con **Chrome** e tocca **Installa** in alto (oppure menu ⋮ → **Installa app**). Il pulsante non compare quando l'app è già installata.
 2. Al primo utilizzo del microfono, consenti il permesso.
 3. Detta una frase così: «Mele **categoria** Envy **provenienza** Trentino **prezzo** tre e cinquanta al chilo».
    - Le parole chiave sono `categoria` (oppure `varietà`, facoltativa), `provenienza` (oppure `origine`) e `prezzo`. Se non dici "prezzo", il prezzo inizia dal primo numero detto.
