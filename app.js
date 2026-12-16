@@ -147,8 +147,131 @@
     }
   }
 
+  // ---------- Recenti: cartellini già stampati ----------
+  var MAX_RECENTI = 60;
+  var recenti = store.get('recenti', []);
+
+  function chiave(d) {
+    return [d.prodotto, d.categoria || '', d.provenienza].join('|').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  // un prodotto (nome + categoria + provenienza) compare una volta sola, in cima all'ultimo uso
+  function ricorda(d) {
+    var k = chiave(d);
+    var prima = recenti.filter(function (r) { return chiave(r) === k; })[0];
+    recenti = recenti.filter(function (r) { return chiave(r) !== k; });
+    // se esisteva già, tengo la scrittura salvata (maiuscole) e aggiorno prezzo e unità
+    recenti.unshift({
+      prodotto: prima ? prima.prodotto : C.maiuscola(d.prodotto),
+      categoria: prima ? prima.categoria : C.maiuscola(d.categoria || ''),
+      provenienza: prima ? prima.provenienza : C.maiuscola(d.provenienza),
+      prezzo: d.prezzo, unita: d.unita
+    });
+    if (recenti.length > MAX_RECENTI) recenti.length = MAX_RECENTI;
+    store.set('recenti', recenti);
+    renderRecenti();
+    aggiornaSuggerimenti();
+  }
+
+  function renderRecenti() {
+    var lista = $('recenti-lista');
+    $('recenti').hidden = recenti.length === 0;
+    lista.innerHTML = '';
+    recenti.forEach(function (r) {
+      var el = document.createElement('div');
+      el.className = 'recente';
+      var usa = document.createElement('button');
+      usa.type = 'button';
+      usa.className = 'usa';
+      usa.innerHTML =
+        '<b>' + esc(r.prodotto) + '</b>' +
+        '<small>' + esc(r.categoria || r.provenienza || '—') + '</small>' +
+        (r.categoria ? '<small>' + esc(r.provenienza || '—') + '</small>' : '') +
+        '<span class="prezzo">€ ' + esc(r.prezzo) + (UNITA_TESTO[r.unita] ? ' <small>' + UNITA_TESTO[r.unita] + '</small>' : '') + '</span>';
+      usa.onclick = function () { usaRecente(r); };
+      var togli = document.createElement('button');
+      togli.type = 'button';
+      togli.className = 'togli';
+      togli.textContent = '×';
+      togli.setAttribute('aria-label', 'Togli ' + r.prodotto + ' dai recenti');
+      togli.onclick = function () {
+        var k = chiave(r);
+        recenti = recenti.filter(function (x) { return chiave(x) !== k; });
+        store.set('recenti', recenti);
+        renderRecenti();
+        aggiornaSuggerimenti();
+      };
+      el.appendChild(usa);
+      el.appendChild(togli);
+      lista.appendChild(el);
+    });
+    lista.scrollLeft = 0;
+  }
+
+  // riempie i campi con un cartellino recente: di solito resta da cambiare solo il prezzo
+  function usaRecente(r) {
+    campi.prodotto.value = r.prodotto;
+    campi.categoria.value = r.categoria || '';
+    campi.provenienza.value = r.provenienza;
+    campi.prezzo.value = r.prezzo;
+    campi.unita.value = r.unita || 'kg';
+    document.querySelectorAll('.field').forEach(function (f) { f.classList.remove('missing'); });
+    var fPrezzo = campi.prezzo.closest('.field');
+    fPrezzo.classList.add('evidenzia');
+    setTimeout(function () { fPrezzo.classList.remove('evidenzia'); }, 2500);
+    aggiornaAnteprima();
+    stato('Controlla il prezzo e premi ' + (mode === 'a4' ? 'Aggiungi al foglio' : 'Stampa'));
+    fPrezzo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+
+  // ---------- Suggerimenti mentre scrivi ----------
+  var PROVENIENZE_BASE = [
+    'Italia', 'Abruzzo', 'Basilicata', 'Calabria', 'Campania', 'Emilia Romagna', 'Friuli Venezia Giulia', 'Lazio',
+    'Liguria', 'Lombardia', 'Marche', 'Molise', 'Piemonte', 'Puglia', 'Sardegna', 'Sicilia', 'Toscana',
+    'Trentino', 'Alto Adige', 'Umbria', "Valle d'Aosta", 'Veneto',
+    'Spagna', 'Francia', 'Grecia', 'Portogallo', 'Paesi Bassi', 'Belgio', 'Germania', 'Polonia', 'Turchia',
+    'Marocco', 'Egitto', 'Tunisia', 'Israele', 'Sudafrica', 'Costa Rica', 'Ecuador', 'Colombia', 'Perù', 'Cile',
+    'Argentina', 'Brasile', 'Messico', 'Stati Uniti', 'Nuova Zelanda', "Costa d'Avorio", 'Camerun', 'Cina'
+  ];
+
+  // valori unici senza distinguere maiuscole, i più recenti per primi
+  function unici(valori) {
+    var visti = {}, out = [];
+    valori.forEach(function (v) {
+      v = (v || '').trim();
+      var k = v.toLowerCase();
+      if (v && !visti[k]) { visti[k] = true; out.push(v); }
+    });
+    return out;
+  }
+
+  function riempi(id, valori) {
+    var dl = $(id);
+    dl.innerHTML = '';
+    valori.forEach(function (v) { var o = document.createElement('option'); o.value = v; dl.appendChild(o); });
+  }
+
+  function aggiornaSuggerimenti() {
+    riempi('dl-prodotto', unici(recenti.map(function (r) { return r.prodotto; })));
+    riempi('dl-categoria', unici(recenti.map(function (r) { return r.categoria; })));
+    riempi('dl-provenienza', unici(recenti.map(function (r) { return r.provenienza; }).concat(PROVENIENZE_BASE)));
+  }
+
+  // se un valore dettato coincide (a parte maiuscole/accenti) con uno noto, uso la forma già salvata
+  function normalizza(campo, valore) {
+    var lista = campo === 'prodotto' ? recenti.map(function (r) { return r.prodotto; })
+      : campo === 'categoria' ? recenti.map(function (r) { return r.categoria; })
+      : recenti.map(function (r) { return r.provenienza; }).concat(PROVENIENZE_BASE);
+    var semplice = function (s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+    var v = semplice(valore);
+    for (var i = 0; i < lista.length; i++) if (lista[i] && semplice(lista[i]) === v) return lista[i];
+    return valore;
+  }
+
   // ---------- Stampa ----------
   function stampa(lista) {
+    lista.forEach(ricorda);
     var root = $('print-root');
     root.innerHTML = '';
     if (mode === 'a6') {
@@ -276,10 +399,10 @@
     ascolta(this, function (testo) {
       var r = C.parseFrase(testo);
       ['prodotto', 'provenienza', 'prezzo'].forEach(function (k) {
-        if (r[k]) campi[k].value = r[k];
+        if (r[k]) campi[k].value = k === 'prezzo' ? r[k] : normalizza(k, r[k]);
         campi[k].closest('.field').classList.toggle('missing', !r[k]);
       });
-      campi.categoria.value = r.categoria || '';
+      campi.categoria.value = r.categoria ? normalizza('categoria', r.categoria) : '';
       if (r.unita) campi.unita.value = r.unita;
       aggiornaAnteprima();
       if (r.mancanti.length) stato('Non ho capito: ' + r.mancanti.join(', ') + '. Usa i microfoni piccoli', true);
@@ -297,7 +420,7 @@
           if (p.valore !== null) campi.prezzo.value = C.formattaPrezzo(p.valore);
           if (p.unita) campi.unita.value = p.unita;
         } else {
-          campi[campo].value = C.maiuscola(testo.replace(/[.,;:]+$/, ''));
+          campi[campo].value = normalizza(campo, C.maiuscola(testo.replace(/[.,;:]+$/, '')));
         }
         if (campo !== 'categoria') campi[campo].closest('.field').classList.toggle('missing', !campi[campo].value);
         aggiornaAnteprima();
@@ -314,6 +437,15 @@
     });
   });
   campi.unita.addEventListener('change', aggiornaAnteprima);
+  // all'uscita dal campo: maiuscola iniziale e, se il valore è già noto, la sua scrittura salvata
+  ['prodotto', 'categoria', 'provenienza'].forEach(function (k) {
+    campi[k].addEventListener('blur', function () {
+      var v = campi[k].value.trim();
+      if (!v) return;
+      var n = normalizza(k, C.maiuscola(v));
+      if (n !== campi[k].value) { campi[k].value = n; aggiornaAnteprima(); }
+    });
+  });
   // normalizza il prezzo scritto a mano: "1.8" -> "1,80"
   campi.prezzo.addEventListener('blur', function () {
     var p = C.parsePrezzo(campi.prezzo.value);
@@ -329,6 +461,8 @@
 
   impostaModo(mode);
   aggiornaAnteprima();
+  renderRecenti();
+  aggiornaSuggerimenti();
 
   // ---------- App installabile (PWA) ----------
   if ('serviceWorker' in navigator) {

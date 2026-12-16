@@ -52,6 +52,29 @@ button, input, select { font: inherit; color: inherit; }
 .transcript { min-height: 1.3em; margin: 0; color: var(--grigio); font-style: italic; }
 .hint { margin: 6px 0 0; font-size: .85rem; color: var(--grigio); }
 
+/* Recenti: striscia orizzontale da scorrere */
+.recenti { margin-top: 12px; }
+.recenti-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; }
+.recenti h2 { font-size: 1rem; margin: 0; }
+.recenti-hint { font-size: .8rem; color: var(--grigio); }
+.recenti-strip {
+  display: flex; gap: 8px; margin: 6px -16px 0; padding: 2px 16px 8px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.recenti-strip::-webkit-scrollbar { display: none; }
+.recente {
+  position: relative; flex: 0 0 148px; scroll-snap-align: start;
+  background: #fff; border: 1px solid var(--bordo); border-radius: 12px;
+}
+.recente .usa { display: block; width: 100%; border: 0; background: none; padding: 10px 26px 10px 12px; text-align: left; }
+.recente b, .recente small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recente small { color: var(--grigio); font-size: .8rem; }
+.recente .prezzo { display: block; margin-top: 4px; font-weight: 700; white-space: nowrap; }
+.recente .prezzo small { display: inline; font-weight: 600; }
+.recente .togli { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border: 0; background: none; color: var(--grigio); font-size: 1.1rem; line-height: 1; }
+.field.evidenzia input { border-color: var(--verde); background: var(--verde-chiaro); }
+
 /* Campi */
 .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
 .field { display: block; min-width: 0; }

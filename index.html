@@ -29,25 +29,33 @@
       <p class="hint">Es. «Mele <b>categoria</b> Envy <b>provenienza</b> Trentino <b>prezzo</b> tre e cinquanta al chilo»</p>
     </section>
 
+    <section id="recenti" class="recenti" hidden>
+      <div class="recenti-head">
+        <h2>Recenti</h2>
+        <span class="recenti-hint">Scorri e tocca per riusarlo</span>
+      </div>
+      <div id="recenti-lista" class="recenti-strip"></div>
+    </section>
+
     <section class="fields">
       <label class="field">
         <span>Prodotto</span>
         <div class="row">
-          <input id="f-prodotto" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
+          <input id="f-prodotto" list="dl-prodotto" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
           <button type="button" class="mini-mic" data-field="prodotto" aria-label="Detta il prodotto"></button>
         </div>
       </label>
       <label class="field">
         <span>Categoria <em>(facoltativa)</em></span>
         <div class="row">
-          <input id="f-categoria" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="es. Envy">
+          <input id="f-categoria" list="dl-categoria" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="es. Envy">
           <button type="button" class="mini-mic" data-field="categoria" aria-label="Detta la categoria"></button>
         </div>
       </label>
       <label class="field">
         <span>Provenienza</span>
         <div class="row">
-          <input id="f-provenienza" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
+          <input id="f-provenienza" list="dl-provenienza" autocomplete="off" autocapitalize="sentences" enterkeyhint="next">
           <button type="button" class="mini-mic" data-field="provenienza" aria-label="Detta la provenienza"></button>
         </div>
       </label>
@@ -87,6 +95,11 @@
 
     <p class="print-tip">Nella finestra di stampa scegli il formato <b id="tip-size">A6</b>, margini <b>nessuno</b> e scala <b>100%</b>.</p>
   </main>
+
+  <!-- Suggerimenti mentre scrivi (riempiti da app.js) -->
+  <datalist id="dl-prodotto"></datalist>
+  <datalist id="dl-categoria"></datalist>
+  <datalist id="dl-provenienza"></datalist>
 
   <!-- Contenuto stampato: fuori schermo a video, unico elemento visibile in stampa -->
   <div id="print-root" aria-hidden="true"></div>
