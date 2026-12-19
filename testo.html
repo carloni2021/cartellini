@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Testo · Cartellini</title>
+  <meta name="theme-color" content="#1f5130">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Cartellini</h1>
+      <div class="mode" role="radiogroup" aria-label="Formato del foglio">
+        <button type="button" data-formato="a6" role="radio">A6</button>
+        <button type="button" data-formato="a4" role="radio">A4</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Sezioni">
+      <a href="./" class="tab">Cartellini</a>
+      <a href="ordini.html" class="tab">Ordini</a>
+      <a href="testo.html" class="tab attivo" aria-current="page">Testo</a>
+    </nav>
+
+    <section class="fields">
+      <div class="field">
+        <label for="t-testo">Testo da stampare</label>
+        <textarea id="t-testo" class="testo-ordine" rows="4" placeholder="es. CHIUSO PER FERIE&#10;dal 10 al 20 agosto"></textarea>
+        <div class="row azioni-testo">
+          <button type="button" id="t-detta" class="secondary small detta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+            Detta il testo
+          </button>
+          <button type="button" id="t-maiuscolo" class="secondary small" aria-pressed="false">Tutto maiuscolo</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="t-status" class="status piccolo" aria-live="polite"></p>
+
+    <section class="preview">
+      <div id="t-anteprima" class="anteprima-testo"></div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="t-nuovo" class="secondary">Nuovo</button>
+      <button type="button" id="t-stampa" class="primary" disabled>Stampa</button>
+    </footer>
+
+    <p class="print-tip">Nella finestra di stampa scegli il formato <b id="t-tip">A6</b>, layout <b>orizzontale</b>, margini <b>nessuno</b> e scala <b>100%</b>.</p>
+  </main>
+
+  <!-- Contenuto stampato: fuori schermo a video, unico elemento visibile in stampa -->
+  <div id="print-root" aria-hidden="true"></div>
+  <style id="page-size">@page { size: 148mm 105mm; margin: 0; }</style>
+
+  <script src="parse.js"></script>
+  <script src="testo.js"></script>
+</body>
+</html>

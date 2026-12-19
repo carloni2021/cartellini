@@ -237,3 +237,16 @@ button, input, select { font: inherit; color: inherit; }
 .po-piede { flex: 0 0 auto; font-size: 3mm; line-height: 4mm; height: 4mm; text-align: right; margin-top: 1mm; }
 
 .small { height: 44px; padding: 0 14px; border-radius: 10px; font-weight: 600; }
+
+/* ---------- Testo libero su foglio orizzontale ---------- */
+.anteprima-testo { display: grid; justify-items: center; width: min(100%, 360px); margin: 0 auto; }
+.foglio-testo { background: #fff; overflow: hidden; line-height: 0; }
+.ft-area {
+  width: 100%; height: 100%; padding: 6mm; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; line-height: normal;
+}
+.ft-testo {
+  width: 100%; text-align: center; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; hyphens: none;
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; line-height: 1.08; color: #000;
+}
+.secondary.attivo { background: var(--verde); color: #fff; }

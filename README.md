@@ -29,6 +29,10 @@ Scheda **Ordini** (in alto): trasforma un messaggio d'ordine in una lista da sta
 - La lista si divide da sola anche se scritta male («4kg mele 3kg pere 2 finocchi»): ogni quantità apre una nuova voce. Righe, quantità e prodotti si possono correggere, togliere o aggiungere.
 - Scrivi il **cliente** (WhatsApp non lo passa) e le eventuali **note**, poi **Stampa**. Gli ordini lunghi vanno su più fogli A6.
 
+## Testo
+
+Scheda **Testo**: scrivi o detta un testo (es. «CHIUSO PER FERIE»), il carattere si ingrandisce da solo al massimo che entra in **un solo foglio orizzontale**, A6 o A4 (scelta in alto). Gli a capo che scrivi vengono rispettati; con **Tutto maiuscolo** il testo esce in maiuscolo. Nella finestra di stampa scegli il formato e il layout **orizzontale**.
+
 ## Impostazioni di stampa (finestra di Android)
 
 - **Formato carta:** A6 oppure A4, a seconda della modalità scelta in alto.
