@@ -42,12 +42,13 @@
   function creaCard(d) {
     var el = document.createElement('div');
     el.className = 'card' + (d.categoria ? ' con-categoria' : '');
+    // dall'alto: prezzo, prodotto (e categoria), provenienza
     el.innerHTML =
+      '<div class="c-prezzo"><div class="amount ' + (d.prezzo ? '' : 'vuoto') + '"><span class="eur">€</span><span class="num">' + esc(d.prezzo || '0,00') + '</span></div>' +
+      (UNITA_TESTO[d.unita] ? '<div class="unit">' + UNITA_TESTO[d.unita] + '</div>' : '') + '</div>' +
       '<div class="c-prodotto"><div class="nome"><span class="' + (d.prodotto ? '' : 'vuoto') + '">' + esc(d.prodotto || 'Prodotto') + '</span></div>' +
       (d.categoria ? '<div class="categoria"><span class="lbl">Categoria</span><span class="val">' + esc(d.categoria) + '</span></div>' : '') + '</div>' +
-      '<div class="c-origine"><span class="lbl">Provenienza</span><span class="val ' + (d.provenienza ? '' : 'vuoto') + '">' + esc(d.provenienza || '—') + '</span></div>' +
-      '<div class="c-prezzo"><div class="amount ' + (d.prezzo ? '' : 'vuoto') + '"><span class="eur">€</span><span class="num">' + esc(d.prezzo || '0,00') + '</span></div>' +
-      (UNITA_TESTO[d.unita] ? '<div class="unit">' + UNITA_TESTO[d.unita] + '</div>' : '') + '</div>';
+      '<div class="c-origine"><span class="lbl">Provenienza</span><span class="val ' + (d.provenienza ? '' : 'vuoto') + '">' + esc(d.provenienza || '—') + '</span></div>';
     return el;
   }
 
