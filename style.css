@@ -1,3 +1,6 @@
+/* niente "ingrandimento automatico" del testo di Chrome su Android: falserebbe le misure dei fogli */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 :root {
   --verde: #1f5130;
   --verde-chiaro: #e7f0e9;
