@@ -1,8 +1,8 @@
 // Service worker minimo: rende la pagina installabile e la apre anche senza rete.
 // Strategia "prima la rete": online prendi sempre l'ultima versione, offline usa la copia salvata.
 // La dettatura vocale, invece, richiede comunque internet.
-var CACHE = 'cartellini-v5';
-var FILES = ['./', 'index.html', 'style.css', 'app.js', 'parse.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+var CACHE = 'cartellini-v6';
+var FILES = ['./', 'index.html', 'style.css', 'app.js', 'parse.js', 'ordini.html', 'ordini.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));

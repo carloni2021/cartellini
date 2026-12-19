@@ -185,3 +185,55 @@ button, input, select { font: inherit; color: inherit; }
   #print-root { position: static; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Schede Cartellini / Ordini ---------- */
+.tabs { display: flex; gap: 6px; margin-top: 10px; background: #e9ecea; padding: 4px; border-radius: 12px; }
+.tab { flex: 1; text-align: center; padding: 9px 0; border-radius: 9px; color: var(--grigio); font-weight: 600; text-decoration: none; }
+.tab.attivo { background: #fff; color: var(--verde); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+
+/* ---------- Ordini ---------- */
+.testo-ordine {
+  width: 100%; min-height: 96px; border: 1px solid var(--bordo); border-radius: 10px; padding: 10px 12px;
+  background: #fff; font: inherit; font-size: 1rem; resize: vertical;
+}
+.testo-ordine:focus { outline: 2px solid var(--verde); outline-offset: -1px; }
+.azioni-testo { margin-top: 8px; }
+.azioni-testo button { flex: 1; }
+.detta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.detta svg { width: 18px; height: 18px; fill: currentColor; }
+.detta.listening { background: #fde8e5; border-color: var(--rosso); color: var(--rosso); }
+.status.piccolo { font-weight: 500; font-size: .9rem; text-align: center; min-height: 1.2em; margin: 10px 0 0; }
+
+.voci { margin-top: 12px; background: #fff; border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; }
+.voci-head { display: flex; justify-content: space-between; align-items: baseline; }
+.voci h2 { font-size: 1rem; margin: 0; }
+.voci ul { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 6px; }
+.voci li { display: flex; gap: 6px; align-items: center; }
+.voci input { height: 42px; min-width: 0; border: 1px solid var(--bordo); border-radius: 8px; padding: 0 10px; font-size: 1rem; background: #fff; }
+.voci input.qta { flex: 0 0 86px; font-weight: 700; }
+.voci input.prod { flex: 1 1 0; width: 0; }
+.voci .togli { flex: 0 0 36px; height: 42px; border: 0; background: none; color: var(--grigio); font-size: 1.3rem; }
+
+.anteprima-ordine { display: grid; justify-items: center; gap: 14px; width: min(100%, 300px); margin: 0 auto; }
+.po-anteprima { position: relative; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+.po-scala { position: absolute; top: 0; left: 0; transform-origin: top left; }
+
+/* pagina A6 dell'ordine (misure reali) */
+.pagina-ordine {
+  width: 105mm; height: 147.5mm; padding: 7mm 7mm 6mm; overflow: hidden;
+  display: flex; flex-direction: column; background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.po-testa { display: flex; justify-content: space-between; align-items: baseline; font-size: 3.4mm; font-weight: 700; letter-spacing: .3mm; text-transform: uppercase; }
+.po-data { letter-spacing: 0; }
+.po-cliente { font-size: 8mm; font-weight: 900; line-height: 1.1; margin-top: 1.5mm; overflow-wrap: anywhere; }
+.po-note { font-size: 4.2mm; font-style: italic; margin-top: 1.5mm; overflow-wrap: anywhere; }
+.po-lista { list-style: none; margin: 3mm 0 0; padding: 2.5mm 0 0; border-top: .5mm solid #000; flex: 1 1 auto; min-height: 0; }
+.po-lista li { display: flex; align-items: baseline; gap: 2.5mm; font-size: 5.6mm; line-height: 1.25; padding: 1.1mm 0; border-bottom: .2mm solid #bbb; break-inside: avoid; }
+.po-box { flex: 0 0 auto; width: 3.6mm; height: 3.6mm; border: .4mm solid #000; border-radius: .6mm; transform: translateY(.3mm); }
+.po-qta { flex: 0 0 auto; font-weight: 900; white-space: nowrap; }
+.po-qta:empty { display: none; }
+.po-prod { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.po-piede { flex: 0 0 auto; font-size: 3mm; line-height: 4mm; height: 4mm; text-align: right; margin-top: 1mm; }
+
+.small { height: 44px; padding: 0 14px; border-radius: 10px; font-weight: 600; }

@@ -20,6 +20,15 @@ Il sito è fatto solo di file statici, senza build.
 4. **Recenti:** gli ultimi 10 cartellini stampati compaiono a destra dell'anteprima, come le app aperte del telefono: scorri a sinistra per vederli, toccane uno per ricaricarlo: di solito basta cambiare il prezzo e ristampare. Con la × lo togli dall'elenco. Mentre scrivi, prodotto, categoria e provenienza ti suggeriscono i valori già usati (e le regioni/paesi più comuni).
 5. Correggi i campi a mano o con i microfoni piccoli, poi premi **Stampa**.
 
+## Ordini
+
+Scheda **Ordini** (in alto): trasforma un messaggio d'ordine in una lista da stampare in A6, con un quadratino ☐ per ogni voce.
+
+- **Da WhatsApp:** tieni premuto il messaggio → Condividi → **Cartellini**. Si apre Ordini con la lista già pronta (serve l'app installata; dopo l'aggiornamento può servire reinstallarla perché compaia tra le app di condivisione).
+- In alternativa **incolla** il testo o **dettalo**.
+- La lista si divide da sola anche se scritta male («4kg mele 3kg pere 2 finocchi»): ogni quantità apre una nuova voce. Righe, quantità e prodotti si possono correggere, togliere o aggiungere.
+- Scrivi il **cliente** (WhatsApp non lo passa) e le eventuali **note**, poi **Stampa**. Gli ordini lunghi vanno su più fogli A6.
+
 ## Impostazioni di stampa (finestra di Android)
 
 - **Formato carta:** A6 oppure A4, a seconda della modalità scelta in alto.
