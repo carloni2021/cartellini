@@ -134,7 +134,7 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------- Cartellino (misure reali in mm) ---------- */
 .card {
   width: 105mm; height: 148mm;
-  padding: 9mm 8mm;
+  padding: 5mm 8mm 9mm;   /* in alto 5 mm: la stampante non stampa entro ~4 mm dal bordo */
   display: flex; flex-direction: column;
   color: #000; background: #fff;
   font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
@@ -161,7 +161,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .c-origine .val { font-weight: 900; margin-top: .5mm; line-height: 1.05; white-space: nowrap; overflow: hidden; }
 .c-prezzo {
-  flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+  flex: 0 1 auto; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-end;
   overflow: hidden; min-height: 0; border-bottom: .6mm solid #000; padding-bottom: 1mm;
 }
 .c-prezzo .amount { display: flex; align-items: baseline; gap: 2mm; white-space: nowrap; font-weight: 900; line-height: 1; }
